@@ -1,6 +1,6 @@
 # Apex Project — Downloads
 
-**Apex 2.1.0 · MIRA 2.1.0 · Apex Agent 1.1.0 · MIRA Agent 1.1.0**
+**Apex 2.1.0 · MIRA 2.1.0 · Apex Agent 1.2.0 · MIRA Agent 1.2.0**
 
 This is the official download page for the **Apex Project**: four desktop apps for Windows and Ubuntu, built around one idea — a computer you talk to, that talks back, remembers you, and (in the Agent editions) actually does the work.
 
@@ -32,7 +32,7 @@ All four apps work **offline**. The AI features need internet and **your own API
 
 Everything Apex does, with MIRA's own violet-and-gold humanoid, her own interface and status styling, and her own voice presence — including semantic memory, the «إيه آخر الأخبار؟» brief, hand tracking, and the full voice-command layer in English and Arabic (including feminine imperative forms).
 
-### Apex Agent 1.1.0 — companion + working agent
+### Apex Agent 1.2.0 — companion + working agent
 
 Everything the companion has — booting straight into the humanoid — **plus a real agent** that executes tasks on your device:
 
@@ -47,13 +47,14 @@ Everything the companion has — booting straight into the humanoid — **plus a
 - **Permissions:** sensitive or destructive actions ask first — by voice and a persistent on-screen warning — *Allow once / Always / Don't allow*, with each grant bound to the exact action and its inputs. Ordinary harmless actions don't nag.
 - The one thing the agents do not do: click inside other apps' windows (no reliable cross-platform way exists) — they will tell you so honestly instead of pretending.
 
-### MIRA Agent 1.1.0 — companion + working agent
+### MIRA Agent 1.2.0 — companion + working agent
 
 MIRA as a full working agent, with the same agent capabilities as Apex Agent: tools, terminal, SSH missions, project brain, workflows, queue, schedules, dependencies, parallel worker teams, user skills, and the same voice permission gate.
 
 ## Version history
 
-- **v2.1.0 — reliability round.** An internal benchmark (Apex Quality Center) now measures every release — task completion, tool accuracy, memory recall per language, recovery rate, latency — against the previous release's baseline: Agent tasks (measured on a disclosed fallback model while the primary model's endpoint was down; shipped defaults unchanged): Apex Agent 17/19 tasks, tool accuracy 94.8% (baseline 81.6%) · MIRA Agent 17/19, 86.1% (baseline 90.2%) · conversation: MIRA 16/16, Apex 8/16 under documented benchmark-VM conditions · security 6/6 + 5/6 with a clean data-leak sweep · the previous release's mission-checkpoint defect is fixed and proven · memory recall per language unchanged (EN 0.33 · MSA 0.50 · Egyptian 0.00, precision clean).. The Agents gain a live Mission Dashboard in the TERMINAL panel, a Self-Verification Engine that checks a mission's outputs before it may be called done, and formal Adaptive Planning (simple missions run directly, complex ones plan in phases, failed steps are re-planned). All four apps ship with the best live-tested model for each role already filled in (conversation: nvidia/nemotron-3.5-bolt-e4b · agent planning: nvidia/nemotron-3-ultra-550b-a55b · code: nvidia/nemotron-3.5-bolt-e4b · vision: nvidia/nemotron-3.5-super-vl-120b-a12b · fast tasks: nvidia/nemotron-3.5-bolt-e4b); the Custom provider option stays available. Egyptian-Arabic semantic recall remains the documented known limitation (0/6 above the fixed 0.5 threshold in the 2.0 battery; precision clean in every language) — the scorecard reports it as measured.
+- **v2.2.0 — Project Workspace (Agents).** The Agents work inside a chosen project folder now: a structure map of the project in the TERMINAL panel and in the agent's context, edits proposed as diffs and applied only after your approval, opt-in per-project boundaries (off by default — full device access is unchanged), and a multi-project manager with voice switching. Also fixes two defects the Quality Center baseline caught: finished missions are no longer re-offered at a later start, and dictated file paths containing "center" are no longer swallowed by the look-command matcher. Quality Center deltas for the Agents in this round: Apex Agent 19/19 tasks · 95.0% tool accuracy · recovery 4/4 (1.0.0 baseline: 19/19 · 81.6% · 3/4) — MIRA Agent 17/19 tasks · 90.4% tool accuracy · recovery 3/4 (baseline: 16/19 · 90.2% · 3/4); security 6/6 for both Agents (baseline 6/6). Agent suites this round ran on the fallback test model nvidia/nemotron-3.5-lightning-30b-a3b because the primary agent model was unreachable at the provider that day; shipped defaults are unchanged.
+- **v2.1.0 — reliability round.** An internal benchmark (Apex Quality Center) now measures every release — task completion, tool accuracy, memory recall per language, recovery rate, latency — against the previous release's baseline — in the 2.1 round: Apex Agent 17/19 tasks · 94.8% tool accuracy · recovery 1/4 — MIRA Agent 17/19 tasks · 86.1% tool accuracy · recovery 3/4 (full per-suite scorecard in the v2.1.0 release notes). The Agents gain a live Mission Dashboard in the TERMINAL panel, a Self-Verification Engine that checks a mission's outputs before it may be called done, and formal Adaptive Planning (simple missions run directly, complex ones plan in phases, failed steps are re-planned). All four apps ship with the best live-tested model for each role already filled in (conversation, code and fast tasks: nvidia/nemotron-3.5-bolt-e4b · agent planning: nvidia/nemotron-3-ultra-550b-a55b · vision: nvidia/nemotron-3.5-super-vl-120b-a12b); the Custom provider option stays available. Egyptian-Arabic semantic recall remains the documented known limitation (0/6 above the fixed 0.5 threshold in the 2.0 battery; precision clean in every language) — the scorecard reports it as measured.
 - **v2.0.0 — semantic memory, worker teams & skills.** All four apps recall saved facts by *meaning* (embeddings from your own provider and key, computed on your device; if the provider has no embeddings, recall honestly stays in keyword mode and says so). The companions answer «إيه آخر الأخبار؟» out loud. The Agents gain parallel worker teams, user skills, and semantic recall for agent memory. Version numbers are now spoken whole in Arabic replies.
 - **v1.7.0 — productivity round.** Microphone & speaker selection in all four apps. Agents: reusable workflows, a strict mission queue, scheduled missions (missed ones offered by voice), task dependencies, and per-server MCP toggles with live connection status. Also closed a security path in Apex Agent where a key could be written unencrypted on devices without an OS keyring.
 - **v1.6.0 — security, diagnostics & privacy.** API keys moved into the operating system's encrypted secure storage, with automatic verified migration from older versions and no plain-text fallback. A Diagnostics panel (mic, providers, model, tools) with a redacted report export, and a Privacy & Data panel to view, clear and set retention for everything the apps keep. One consolidated pre-release gate for every build.
@@ -63,11 +64,11 @@ Every release — including the earlier v1.0.0–v1.4.5 builds — is kept on th
 
 ## Download
 
-Go to the [**Releases**](../../releases) page and pick the file for your system. The current release ships all four apps together:
+Go to the [**Releases**](../../releases) page and pick the file for your system. The current release (v2.2.0) ships the two Agent installers; the companion installers are in the v2.1.0 release:
 
-- **Windows** — `Apex.Setup.2.1.0.exe`, `MIRA.Setup.2.1.0.exe`, `ApexAgent.Setup.1.1.0.exe`, `MIRAAgent.Setup.1.1.0.exe`
-- **Ubuntu (.deb)** — `Apex-2.1.0-ubuntu.deb`, `MIRA-2.1.0-ubuntu.deb`, `ApexAgent-1.1.0-ubuntu.deb`, `MIRAAgent-1.1.0-ubuntu.deb`
-- **Linux (AppImage)** — `Apex-2.1.0-linux.AppImage`, `MIRA-2.1.0-linux.AppImage`, `ApexAgent-1.1.0-linux.AppImage`, `MIRAAgent-1.1.0-linux.AppImage`
+- **Windows** — `Apex.Setup.2.1.0.exe`, `MIRA.Setup.2.1.0.exe`, `ApexAgent.Setup.1.2.0.exe`, `MIRAAgent.Setup.1.2.0.exe`
+- **Ubuntu (.deb)** — `Apex-2.1.0-ubuntu.deb`, `MIRA-2.1.0-ubuntu.deb`, `ApexAgent-1.2.0-ubuntu.deb`, `MIRAAgent-1.2.0-ubuntu.deb`
+- **Linux (AppImage)** — `Apex-2.1.0-linux.AppImage`, `MIRA-2.1.0-linux.AppImage`, `ApexAgent-1.2.0-linux.AppImage`, `MIRAAgent-1.2.0-linux.AppImage`
 
 ## Install
 
@@ -85,7 +86,7 @@ Upgrading keeps your settings, memory, workflows and schedules.
 ## Getting started
 
 1. Install and open the app.
-2. Open **AI SETTINGS** and enter your AI provider, model and API key. (The apps ship with the best live-tested NVIDIA NIM model for each job already filled in — conversation, agent planning, code, vision and fast tasks: conversation: nvidia/nemotron-3.5-bolt-e4b · agent planning: nvidia/nemotron-3-ultra-550b-a55b · code: nvidia/nemotron-3.5-bolt-e4b · vision: nvidia/nemotron-3.5-super-vl-120b-a12b · fast tasks: nvidia/nemotron-3.5-bolt-e4b. You can change any of them, and the Custom provider — any OpenAI-compatible endpoint — remains available.)
+2. Open **AI SETTINGS** and enter your AI provider, model and API key. (The apps ship with the best live-tested NVIDIA NIM model for each job already filled in — conversation, agent planning, code, vision and fast tasks: conversation, code and fast tasks: nvidia/nemotron-3.5-bolt-e4b · agent planning: nvidia/nemotron-3-ultra-550b-a55b · vision: nvidia/nemotron-3.5-super-vl-120b-a12b. You can change any of them, and the Custom provider — any OpenAI-compatible endpoint — remains available.)
 3. Pick a voice provider and enter its key — the same provider powers both the voice and the listening (speech-to-text included).
 4. Press **Done** — settings save, activate, and persist on the device — and talk.
 
