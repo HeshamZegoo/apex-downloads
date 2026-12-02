@@ -1,6 +1,6 @@
 # Apex Project — Downloads
 
-**Apex 2.1.0 · MIRA 2.1.0 · Apex Agent 1.3.0 · MIRA Agent 1.3.0**
+**Apex 2.5.0 · MIRA 2.5.0 · Apex Agent 1.5.0 · MIRA Agent 1.5.0**
 
 This is the official download page for the **Apex Project**: four desktop apps for Windows and Ubuntu, built around one idea — a computer you talk to, that talks back, remembers you, and (in the Agent editions) actually does the work.
 
@@ -19,7 +19,7 @@ All four apps work **offline**. The AI features need internet and **your own API
 
 ## The apps
 
-### Apex 2.4.0 — voice companion
+### Apex 2.5.0 — voice companion
 
 - A cinematic particle humanoid that is *born* — assembles with sound — the moment you enter, and knows what it is: ask about its body, its head, or what it can see and it answers truthfully about itself.
 - **Continuous two-way voice conversation:** talk naturally; it can tell a thinking pause from a finished sentence, replies at once when you finish, stays in your language (Egyptian Arabic stays Egyptian Arabic; English stays English), and stops mid-sentence when you interrupt it.
@@ -27,12 +27,14 @@ All four apps work **offline**. The AI features need internet and **your own API
 - **«إيه آخر الأخبار؟» / "what's the latest":** a spoken brief — whether an app update is available and the newest facts it remembers — answered on the spot, without calling the AI model.
 - **Hand tracking** runs in the background (no camera preview is ever shown): the head follows your raised finger. Voice look commands work in every direction — *look left / right / up / down*, «بص شمال / يمين / فوق / تحت / بصلي».
 - A status line and state rings always show what it is doing — LISTENING, THINKING, SPEAKING, MIC OFF — driven by real events, never timers.
+- **Model roles:** AI SETTINGS → MODEL ROLES gives every kind of work the app does — conversation, fast tasks, remembering (embeddings) — its own provider, model, API key and fallback order, so each job can run on a different provider entirely. An empty reply from a reasoning model is retried, then the role's fallback chain takes over automatically.
+- **Desktop notifications** when an update is available for the app — per-type toggles, secret-free bodies, and silent delivery while the app is speaking or listening.
 
-### MIRA 2.4.0 — voice companion
+### MIRA 2.5.0 — voice companion
 
 Everything Apex does, with MIRA's own violet-and-gold humanoid, her own interface and status styling, and her own voice presence — including semantic memory, the «إيه آخر الأخبار؟» brief, hand tracking, and the full voice-command layer in English and Arabic (including feminine imperative forms).
 
-### Apex Agent 1.4.0 — companion + working agent
+### Apex Agent 1.5.0 — companion + working agent
 
 Everything the companion has — booting straight into the humanoid — **plus a real agent** that executes tasks on your device:
 
@@ -44,16 +46,19 @@ Everything the companion has — booting straight into the humanoid — **plus a
 - **Project brain:** a structured record of your projects — tasks with statuses and a pending-approvals queue. Ask «اديني تحديث» / "status report" for a spoken summary. A task can only be marked done **with verification**; unverified work is refused.
 - **Workflows, queue, schedules, dependencies:** save a finished mission as a reusable workflow; queue missions to run one at a time; schedule missions (a missed one is offered by voice at launch, never run silently); and let tasks wait on other tasks — a blocked task refuses to start and names its blocker.
 - **Parallel worker teams:** a mission with independent parts can be split across workers running at the same time — multi-part missions finish in roughly half the time — with one spoken summary at the end.
-- **User skills:** drop a skill folder into the agent's skills directory and it appears in AI SETTINGS and is followed exactly when it applies.
+- **User skills, managed:** drop a skill folder into the agent's skills directory and it appears in AI SETTINGS and is followed exactly when it applies — and AI SETTINGS → SKILLS MANAGER now lets you enable or disable each skill (or all at once), import a skill from a local folder, and export all skills to a folder. A disabled skill cannot be invoked at all.
+- **Model roles:** every request the agent makes — planning, conversation, code, vision, fast judgements, embeddings — resolves through its own role, each with its own provider, model, key and fallback order (AI SETTINGS → MODEL ROLES). The saved pre-2.5 model becomes the planning role's model on upgrade; nothing you set deliberately is overwritten.
+- **Desktop notifications:** mission completed or failed, a permission request waiting, a scheduled mission firing, an update available — per-type toggles plus a master switch, secret-free bodies, silent while the app is speaking or listening.
 - **Permissions:** sensitive or destructive actions ask first — by voice and a persistent on-screen warning — *Allow once / Always / Don't allow*, with each grant bound to the exact action and its inputs. Ordinary harmless actions don't nag.
 - **Computer Use:** the agents now see the screen and operate it — screenshot-grounded clicking, typing, key presses and scrolling, planned and verified step by step. Every action passes the voice permission gate first, with grants bound to the app and the action kind; buy/pay/send/delete-style controls and banking apps always ask; password fields are never typed into (the terminal secret flow is used instead). You choose the stage in AI SETTINGS: Off · Observe (default — look, never touch) · Test app · General. The emergency STOP is checked before every single action.
 
-### MIRA Agent 1.4.0 — companion + working agent
+### MIRA Agent 1.5.0 — companion + working agent
 
-MIRA as a full working agent, with the same agent capabilities as Apex Agent: tools, terminal, SSH missions, project brain, workflows, queue, schedules, dependencies, parallel worker teams, user skills, and the same voice permission gate.
+MIRA as a full working agent, with the same agent capabilities as Apex Agent: tools, terminal, SSH missions, project brain, workflows, queue, schedules, dependencies, parallel worker teams, user skills with the skills manager, per-role model providers, desktop notifications, and the same voice permission gate.
 
 ## Version history
 
+- **v2.5.0 — Platform: model roles, skills manager, notifications (all four apps).** Every model request in every app now resolves through a role — planning, conversation, code, vision, fast, embedding in the Agents; conversation, fast, embedding in the companions — and each role carries its own provider, base URL, model, API key (in the encrypted vault) and fallback order, editable in AI SETTINGS → MODEL ROLES. The router retries an empty reasoning-model reply twice, then advances down the role's fallback chain; per-role response budgets are sized per job. Pre-2.5 setups migrate in place — the saved model lands in its role (planning in the Agents, conversation in the companions), the saved key seeds the role keys, and deliberate values are never overwritten. The Agents gain a skills manager (per-skill enable/disable, enable-all/disable-all, local import/export, traversal-safe names, disabled skills un-invocable). All four apps gain desktop notifications (in the Agents: mission complete/failed, permission needed, schedule fired, update available, long task done, memory conflict; in the companions: update available) with per-type toggles, secret-free bodies, no action buttons, and silent delivery while the app is speaking or listening. Verification this round: the full Release Candidate Gate ran and passed — sources frozen by hash (20/20 exact, both MIRA bundle-integrity checks intact); Quality Center security 6/6 on both Agents on the frozen sources; package byte-identity 36/36; installer simulation passed; clean boots of all four packaged builds; upgrade from the packaged 2.4.0 builds (custom model found in its role; keys, memories with byte-identical embeddings, project brain, workflow and workspace intact) and rollback to 2.4.0 both verified; the leak sweep with test keys seeded into every key field, role keys included, found zero keys in logs, mission state, brain, memory stores, workflows, screenshots and Computer Use logs, and the diagnostics report exports are fully redacted in all four apps — the settings export remains, by design since v1.5.0, the one file that contains your keys (it exists to move your setup between installs; the settings panel warns you to keep it private). Live-mission verification for MIRA Agent partly ran on the fallback test model nvidia/nemotron-3.5-lightning-30b-a3b; shipped defaults are unchanged.
 - **v2.4.0 — Memory 3.0 + Performance (all four apps).** Memory is rebuilt as layers (profile / episodic / facts / procedural) with per-entry source, date and confidence shown in the panel; conflicts replace instead of deleting, with a CONFLICTS list to keep new / keep old / keep both / restore; a deterministic secret screen refuses secrets on every save route (voice, extraction, tools, imports, panel); stricter save-discernment; and per-project memory in the Agents, scoped by the workspace binding. Existing memories migrate automatically and exactly (ids, texts, dates and meaning-vectors preserved; the migration is interruption-safe). An Egyptian-Arabic query-translation experiment was measured in this round and not adopted — it missed its bar by a wide margin; hybrid recall remains the mitigation and the fixed 0.5 threshold was not moved. The same release carries the performance round: the Apex family's humanoid now renders on the GPU (WebGL; Apex Agent's per-frame renderer cost fell from ~15–76 ms to ~0.5 ms), the MIRA apps received GPU/environment fixes around their untouched engine, all four apps gained an adaptive quality governor and a Diagnostics **Renderer / GPU** readout. Verification this round: sources frozen by hash (16/16 exact); package byte-identity 36/36, installer simulation passed, clean-boot smoke of all four packaged builds passed with the new Diagnostics GPU/renderer readout present; build-level — Apex Agent memory battery 39/39, migration 10/10, kill-mid-migration 4/4; MIRA Agent 34/34 with zero secret false-saves; companions' migration and behaviour suites passed as recorded in the release notes. The release-stage Quality Center re-run, packaged upgrade/rollback battery and full leak sweep were skipped by the owner's explicit order and are not claimed as passed; performance numbers are build-machine relative (software rendering) — the real-device verdict is the user's.
 - **v2.3.0 — Computer Use (Agents).** The Agents gain eyes and hands: screenshot-grounded GUI control (click, type, keys, scroll) with a measured 95.0% pointing accuracy in the pre-build grounding battery, a plan → ground → permission-gate → act → verify loop for every action, per-app grants bound to the action kind, always-ask for purchase/send/delete-style controls and banking apps, password fields refused and routed to the terminal secret flow, staged rollout (Off / Observe default / Test app / General), and STOP checked before every action. Also: a stronger agent model fallback chain (a fast mid-size model now follows the planning model), MIRA Agent's workflow voice matcher accepts natural phrasing again, and an X11 focus fix so typed text lands in the window the agent clicked. Gate numbers for this round: package byte-identity 18/18; Computer Use checks 33/33 (Apex Agent) and 15/15 unit + 12/13 mission (MIRA Agent); Quality Center security 6/6 for both Agents, recovery 4/4 (Apex Agent) and 3/4 (MIRA Agent — the miss arbitrated as a sampling artifact: the resumed mission completed with the exact expected files and its state file is absent afterwards); upgrade from 1.2.0 and rollback to 1.2.0 both verified with settings, memory, project brain and workflows intact; the native screen-input module ships unpacked and loads in both packaged Agents; leak sweep zero hits, including the new screenshot folders and Computer Use logs; one gate-found defect fixed before shipping — MIRA Agent's stage selector now starts at Observe on a fresh profile, as documented. Timed mission suites partly ran on the fallback test model nvidia/nemotron-3.5-lightning-30b-a3b; shipped defaults are unchanged.
 - **v2.2.0 — Project Workspace (Agents).** The Agents work inside a chosen project folder now: a structure map of the project in the TERMINAL panel and in the agent's context, edits proposed as diffs and applied only after your approval, opt-in per-project boundaries (off by default — full device access is unchanged), and a multi-project manager with voice switching. Also fixes two defects the Quality Center baseline caught: finished missions are no longer re-offered at a later start, and dictated file paths containing "center" are no longer swallowed by the look-command matcher. Quality Center deltas for the Agents in this round: Apex Agent 19/19 tasks · 95.0% tool accuracy · recovery 4/4 (1.0.0 baseline: 19/19 · 81.6% · 3/4) — MIRA Agent 17/19 tasks · 90.4% tool accuracy · recovery 3/4 (baseline: 16/19 · 90.2% · 3/4); security 6/6 for both Agents (baseline 6/6). Agent suites this round ran on the fallback test model nvidia/nemotron-3.5-lightning-30b-a3b because the primary agent model was unreachable at the provider that day; shipped defaults are unchanged.
@@ -67,11 +72,11 @@ Every release — including the earlier v1.0.0–v1.4.5 builds — is kept on th
 
 ## Download
 
-Go to the [**Releases**](../../releases) page and pick the file for your system. The current release (v2.4.0) ships all four apps:
+Go to the [**Releases**](../../releases) page and pick the file for your system. The current release (v2.5.0) ships all four apps:
 
-- **Windows** — `Apex.Setup.2.4.0.exe`, `MIRA.Setup.2.4.0.exe`, `ApexAgent.Setup.1.4.0.exe`, `MIRAAgent.Setup.1.4.0.exe`
-- **Ubuntu (.deb)** — `Apex-2.4.0-ubuntu.deb`, `MIRA-2.4.0-ubuntu.deb`, `ApexAgent-1.4.0-ubuntu.deb`, `MIRAAgent-1.4.0-ubuntu.deb`
-- **Linux (AppImage)** — `Apex-2.4.0-linux.AppImage`, `MIRA-2.4.0-linux.AppImage`, `ApexAgent-1.4.0-linux.AppImage`, `MIRAAgent-1.4.0-linux.AppImage`
+- **Windows** — `Apex.Setup.2.5.0.exe`, `MIRA.Setup.2.5.0.exe`, `ApexAgent.Setup.1.5.0.exe`, `MIRAAgent.Setup.1.5.0.exe`
+- **Ubuntu (.deb)** — `Apex-2.5.0-ubuntu.deb`, `MIRA-2.5.0-ubuntu.deb`, `ApexAgent-1.5.0-ubuntu.deb`, `MIRAAgent-1.5.0-ubuntu.deb`
+- **Linux (AppImage)** — `Apex-2.5.0-linux.AppImage`, `MIRA-2.5.0-linux.AppImage`, `ApexAgent-1.5.0-linux.AppImage`, `MIRAAgent-1.5.0-linux.AppImage`
 
 ## Install
 
@@ -84,12 +89,12 @@ Go to the [**Releases**](../../releases) page and pick the file for your system.
   curl -fsSL https://raw.githubusercontent.com/HeshamZegoo/apex-downloads/main/install.sh | bash
   ```
 
-Upgrading keeps your settings, memory (migrated in place to the layered Memory 3.0 format), workflows and schedules.
+Upgrading keeps your settings (migrated in place into the per-role model layout — your saved model lands in its role), memory, workflows and schedules.
 
 ## Getting started
 
 1. Install and open the app.
-2. Open **AI SETTINGS** and enter your AI provider, model and API key. (The apps ship with the best live-tested NVIDIA NIM model for each job already filled in — conversation, agent planning, code, vision and fast tasks: conversation, code and fast tasks: nvidia/nemotron-3.5-bolt-e4b · agent planning: nvidia/nemotron-3-ultra-550b-a55b · vision: nvidia/nemotron-3.5-super-vl-120b-a12b. You can change any of them, and the Custom provider — any OpenAI-compatible endpoint — remains available.)
+2. Open **AI SETTINGS** and enter your AI provider, model and API key. The **MODEL ROLES** section lets you give each role — planning, conversation, code, vision, fast tasks, embedding — its own provider, model and key. (The apps ship with the best live-tested NVIDIA NIM model for each job already filled in — conversation, agent planning, code, vision and fast tasks: conversation, code and fast tasks: nvidia/nemotron-3.5-bolt-e4b · agent planning: nvidia/nemotron-3-ultra-550b-a55b · vision: nvidia/nemotron-3.5-super-vl-120b-a12b. You can change any of them, and the Custom provider — any OpenAI-compatible endpoint — remains available.)
 3. Pick a voice provider and enter its key — the same provider powers both the voice and the listening (speech-to-text included).
 4. Press **Done** — settings save, activate, and persist on the device — and talk.
 
