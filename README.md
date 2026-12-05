@@ -1,6 +1,6 @@
 # Apex Project — Downloads
 
-**Apex 2.5.0 · MIRA 2.5.0 · Apex Agent 1.6.0 · MIRA Agent 1.6.0**
+**Apex 2.5.1 · MIRA 2.5.1 · Apex Agent 1.6.1 · MIRA Agent 1.6.1**
 
 This is the official download page for the **Apex Project**: four desktop apps for Windows and Ubuntu, built around one idea — a computer you talk to, that talks back, remembers you, and (in the Agent editions) actually does the work.
 
@@ -19,7 +19,7 @@ All four apps work **offline**. The AI features need internet and **your own API
 
 ## The apps
 
-### Apex 2.5.0 — voice companion
+### Apex 2.5.1 — voice companion
 
 - A cinematic particle humanoid that is *born* — assembles with sound — the moment you enter, and knows what it is: ask about its body, its head, or what it can see and it answers truthfully about itself.
 - **Continuous two-way voice conversation:** talk naturally; it can tell a thinking pause from a finished sentence, replies at once when you finish, stays in your language (Egyptian Arabic stays Egyptian Arabic; English stays English), and stops mid-sentence when you interrupt it.
@@ -30,11 +30,11 @@ All four apps work **offline**. The AI features need internet and **your own API
 - **Model roles:** AI SETTINGS → MODEL ROLES gives every kind of work the app does — conversation, fast tasks, remembering (embeddings) — its own provider, model, API key and fallback order, so each job can run on a different provider entirely. An empty reply from a reasoning model is retried, then the role's fallback chain takes over automatically.
 - **Desktop notifications** when an update is available for the app — per-type toggles, secret-free bodies, and silent delivery while the app is speaking or listening.
 
-### MIRA 2.5.0 — voice companion
+### MIRA 2.5.1 — voice companion
 
 Everything Apex does, with MIRA's own violet-and-gold humanoid, her own interface and status styling, and her own voice presence — including semantic memory, the «إيه آخر الأخبار؟» brief, hand tracking, and the full voice-command layer in English and Arabic (including feminine imperative forms).
 
-### Apex Agent 1.6.0 — companion + working agent
+### Apex Agent 1.6.1 — companion + working agent
 
 Everything the companion has — booting straight into the humanoid — **plus a real agent** that executes tasks on your device:
 
@@ -53,11 +53,13 @@ Everything the companion has — booting straight into the humanoid — **plus a
 - **Permissions:** sensitive or destructive actions ask first — by voice and a persistent on-screen warning — *Allow once / Always / Don't allow*, with each grant bound to the exact action and its inputs. Ordinary harmless actions don't nag.
 - **Computer Use:** the agents now see the screen and operate it — screenshot-grounded clicking, typing, key presses and scrolling, planned and verified step by step. Every action passes the voice permission gate first, with grants bound to the app and the action kind; buy/pay/send/delete-style controls and banking apps always ask; password fields are never typed into (the terminal secret flow is used instead). You choose the stage in AI SETTINGS: Off · Observe (default — look, never touch) · Test app · General. The emergency STOP is checked before every single action.
 
-### MIRA Agent 1.6.0 — companion + working agent
+### MIRA Agent 1.6.1 — companion + working agent
 
 MIRA as a full working agent, with the same agent capabilities as Apex Agent: tools, terminal, SSH missions, project brain, workflows, queue, schedules, dependencies, parallel worker teams, user skills with the skills manager, per-role model providers, desktop notifications, and the same voice permission gate. The 1.6.0 Agents also add named profiles and cron schedules (see Apex Agent above), and MIRA Agent's voice schedule command and diagnostics redaction are fixed.
 
 ## Version history
+
+- **v2.5.1 — Performance + Listening (all four apps).** Software-rendered machines now start at the lightest rendering tier from the first frame; MIRA builds cap display resolution on software renderers and the Apex Agent humanoid draws far fewer points there, so the apps stay responsive without a dedicated GPU. New Transcript Cleanup toggle in AI SETTINGS (on by default): speech is lightly polished (punctuation restored) before it is understood, so turn-taking reacts faster — it only formats, never adds/removes/translates words, never sees API keys, and falls back to the exact raw words on any doubt. Replies are spoken more cleanly (formatting marks stripped before speech). Fix: MIRA companion diagnostics redaction now covers per-role model keys. Gate: all twelve installers built, 105/105 unit tests, canary leak sweep clean on all four apps, plaintext-persistence passed, upgrade traces from 2.5.0 / 1.6.0 verified in code; real-device checks (GPU-less responsiveness, cleanup quality with a real key, clean install over live installs) remain for the user's device.
 
 - **agents-1.6.0 — Profiles + Extended Scheduled Automation (Agents).** Named agent profiles, each with its own provider, model roles, voice, permission posture, memory scope and workspace — switchable in AI SETTINGS or by voice; profile keys live in the same encrypted vault and are removed with the profile. Full 5-field cron schedules alongside once / daily / weekly, schedules bound to a profile (the profile switches in before the run), pause/resume, and a per-schedule run history. Fixes: MIRA Agent's voice "create schedule" command now works; MIRA Agent diagnostics export redaction hardened to match Apex Agent. Gate: all six installers built, 43 cron unit tests, canary leak sweep 31/31 clean on both Agents including profile-slot keys, plaintext-persistence check passed, upgrade trace from 1.5.0 verified in code; real-install checks (clean install over 1.5.0, OS keychain round-trip, live profile switching, real-clock cron firing) remain for the user's device.
 
@@ -75,11 +77,11 @@ Every release — including the earlier v1.0.0–v1.4.5 builds — is kept on th
 
 ## Download
 
-Go to the [**Releases**](../../releases) page and pick the file for your system. Companions ship in **v2.5.0**; the Agents ship in **agents-1.6.0**:
+Go to the [**Releases**](../../releases) page and pick the file for your system. All four apps ship in **v2.5.1**:
 
-- **Windows** — `Apex.Setup.2.5.0.exe`, `MIRA.Setup.2.5.0.exe`, `ApexAgent.Setup.1.6.0.exe`, `MIRAAgent.Setup.1.6.0.exe`
-- **Ubuntu (.deb)** — `Apex-2.5.0-ubuntu.deb`, `MIRA-2.5.0-ubuntu.deb`, `ApexAgent-1.6.0-ubuntu.deb`, `MIRAAgent-1.6.0-ubuntu.deb`
-- **Linux (AppImage)** — `Apex-2.5.0-linux.AppImage`, `MIRA-2.5.0-linux.AppImage`, `ApexAgent-1.6.0-linux.AppImage`, `MIRAAgent-1.6.0-linux.AppImage`
+- **Windows** — `Apex.Setup.2.5.1.exe`, `MIRA.Setup.2.5.1.exe`, `ApexAgent.Setup.1.6.1.exe`, `MIRAAgent.Setup.1.6.1.exe`
+- **Ubuntu (.deb)** — `Apex-2.5.1-ubuntu.deb`, `MIRA-2.5.1-ubuntu.deb`, `ApexAgent-1.6.1-ubuntu.deb`, `MIRAAgent-1.6.1-ubuntu.deb`
+- **Linux (AppImage)** — `Apex-2.5.1-linux.AppImage`, `MIRA-2.5.1-linux.AppImage`, `ApexAgent-1.6.1-linux.AppImage`, `MIRAAgent-1.6.1-linux.AppImage`
 
 ## Install
 
