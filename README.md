@@ -1,6 +1,6 @@
 # Apex Project — Downloads
 
-**Apex 2.5.4 · MIRA 2.5.4 · Apex Agent 1.7.2 · MIRA Agent 1.7.2**
+**Apex 2.5.5 · MIRA 2.5.5 · Apex Agent 1.7.3 · MIRA Agent 1.7.3**
 
 This is the official download page for the **Apex Project**: four desktop apps for Windows and Ubuntu, built around one idea — a computer you talk to, that talks back, remembers you, and (in the Agent editions) actually does the work.
 
@@ -19,7 +19,7 @@ All four apps work **offline**. The AI features need internet and **your own API
 
 ## The apps
 
-### Apex 2.5.4 — voice companion
+### Apex 2.5.5 — voice companion
 
 - A cinematic particle humanoid that is *born* — assembles with sound — the moment you enter, and knows what it is: ask about its body, its head, or what it can see and it answers truthfully about itself.
 - **Continuous two-way voice conversation:** talk naturally; it can tell a thinking pause from a finished sentence, replies at once when you finish, stays in your language (Egyptian Arabic stays Egyptian Arabic; English stays English), and stops mid-sentence when you interrupt it.
@@ -32,11 +32,11 @@ All four apps work **offline**. The AI features need internet and **your own API
 - **A listening engine of its own (2.5.2):** who *listens* is a separate choice from who speaks — on Auto, a saved Gemini key handles speech-to-text (far stronger for spoken Egyptian Arabic) while your voice stays the one you chose; a failed listen is retried once, then falls back through your other configured providers, so nothing you said is dropped, and your words are transcribed exactly as spoken.
 - **Self-updating (2.5.3):** the app checks for updates shortly after launch and installs only cryptographically verified ones — a signed manifest checked against the project's pinned key, the checksum file bound to it, and the installer re-verified by size and SHA-256 before it is handed off. Status, release notes and progress live in AI SETTINGS → APP UPDATES.
 
-### MIRA 2.5.4 — voice companion
+### MIRA 2.5.5 — voice companion
 
 Everything Apex does, with MIRA's own violet-and-gold humanoid, her own interface and status styling, and her own voice presence — including semantic memory, the «إيه آخر الأخبار؟» brief, hand tracking, and the full voice-command layer in English and Arabic (including feminine imperative forms).
 
-### Apex Agent 1.7.2 — companion + working agent
+### Apex Agent 1.7.3 — companion + working agent
 
 Everything the companion has — booting straight into the humanoid — **plus a real agent** that executes tasks on your device:
 
@@ -57,12 +57,13 @@ Everything the companion has — booting straight into the humanoid — **plus a
 - **Ready out of the box (1.7.1):** a fresh Agent install comes with NVIDIA NIM pre-selected for every model role and Fish Audio as the voice engine — the only thing missing is your own API keys, entered once and stored encrypted on your device. On upgrade, any provider or voice field you never set is filled with these defaults; anything you chose yourself is never overwritten.
 - **Computer Use:** the agents now see the screen and operate it — screenshot-grounded clicking, typing, key presses and scrolling, planned and verified step by step. Every action passes the voice permission gate first, with grants bound to the app and the action kind; buy/pay/send/delete-style controls and banking apps always ask; password fields are never typed into (the terminal secret flow is used instead). You choose the stage in AI SETTINGS: Off · Observe (look, never touch) · Test app · General — fresh installs start at **General** (since 1.7.1), with the same permission gate at every stage. The emergency STOP is checked before every single action.
 
-### MIRA Agent 1.7.2 — companion + working agent
+### MIRA Agent 1.7.3 — companion + working agent
 
 MIRA as a full working agent, with the same agent capabilities as Apex Agent: tools, terminal, SSH missions, project brain, workflows, queue, schedules, dependencies, parallel worker teams, user skills with the skills manager, per-role model providers, desktop notifications, and the same voice permission gate. The 1.6.0 Agents also add named profiles and cron schedules (see Apex Agent above), and MIRA Agent's voice schedule command and diagnostics redaction are fixed. The 1.7.x Agents add the hardened profiles, the audited scheduled automation and the off-by-default remote monitoring described under Apex Agent above.
 
 ## Version history
 
+- **v2.5.5 — Silent Listening, the Standing Bust, Birth Sound & Face Gaze (all four apps).** Listening is resolved once per session: engines without a key are skipped instantly, every attempt has a hard timeout, and no error or “recovering” state can appear mid-conversation — a failed capture is silent and the app keeps listening. The standing figure is now the full wireframe bust on every machine, the birth score is resumed at the birth trigger and recorded in Diagnostics, face tracking makes the head look at you (on-device only), hand tracking is steadier, look commands hold ~2.5 s, and the top-right controls sit in one clean row.
 - **agents-1.7.2 — Humanoid Presentation Fix, Birth Audit & Voice Seeding (Agents).** On some ANGLE/Direct3D11 devices the WebGL scene reported success while the canvas never actually presented the humanoid — the mountains showed at the edges and the centre stayed black. The scene no longer uses the presentation hints that class of driver mishandles, and it no longer trusts its own bookkeeping: a new probe measures the region where the humanoid's body actually stands, and the body point batch is measured separately. If the body is not on screen, the WebGL path steps aside for the Canvas 2D figure; if neither path presents it, the status line says so in plain words. The birth is audited end to end — no state rings can appear before assembly completes, and a birth whose body batch is degenerate can no longer report "completed". Voice defaults now seed on upgrades too: any provider/voice field that was never set is filled on startup (NVIDIA NIM, Fish Audio s2.1-pro-free, STT on Auto), chosen values are never overwritten, and key fields are never touched. A remembered microphone that is no longer plugged in falls back to the system default input instead of failing.
 
 - **v2.5.4 — Updater Fix, Agent Defaults & Renderer Hardening (all four apps).** The in-app updater could report "You are up to date" while a newer release existed: it stopped at the first release carrying the app's update files, and an older joint release could shadow a newer one. Discovery now considers every published release, verifies each candidate's signed manifest, and selects the highest valid version — signature, checksum binding and asset verification unchanged, still fail-closed. Agent builds work by default on a fresh install: Computer Use starts at the General stage (every permission gate unchanged), NVIDIA NIM is pre-selected with the established per-role models, Fish Audio (s2.1-pro-free) is the voice engine, and listening runs on Auto with the 2.5.2 retry-and-fallback design. The agent humanoid can no longer fail silently: shader and WebGL errors are captured into Diagnostics, the scene retries once with reduced settings, falls back to a 2D figure, and says so on the status line if the figure cannot be displayed at all.
@@ -91,11 +92,11 @@ Every release — including the earlier v1.0.0–v1.4.5 builds — is kept on th
 
 ## Download
 
-Go to the [**Releases**](../../releases) page, or use the direct links below. The companions ship in **[v2.5.4](../../releases/tag/v2.5.4)** and the Agents in **[agents-1.7.2](../../releases/tag/agents-1.7.2)**:
+Go to the [**Releases**](../../releases) page, or use the direct links below. The companions ship in **[v2.5.5](../../releases/tag/v2.5.5)** and the Agents in **[v2.5.5](../../releases/tag/v2.5.5)**:
 
-- **Windows** — [Apex.Setup.2.5.4.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.4/Apex.Setup.2.5.4.exe), [MIRA.Setup.2.5.4.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.4/MIRA.Setup.2.5.4.exe), [ApexAgent.Setup.1.7.2.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/agents-1.7.2/ApexAgent.Setup.1.7.2.exe), [MIRAAgent.Setup.1.7.2.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/agents-1.7.2/MIRAAgent.Setup.1.7.2.exe)
-- **Ubuntu (.deb)** — [Apex-2.5.4-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.4/Apex-2.5.4-ubuntu.deb), [MIRA-2.5.4-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.4/MIRA-2.5.4-ubuntu.deb), [ApexAgent-1.7.2-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/agents-1.7.2/ApexAgent-1.7.2-ubuntu.deb), [MIRAAgent-1.7.2-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/agents-1.7.2/MIRAAgent-1.7.2-ubuntu.deb)
-- **Linux (AppImage)** — [Apex-2.5.4-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.4/Apex-2.5.4-linux.AppImage), [MIRA-2.5.4-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.4/MIRA-2.5.4-linux.AppImage), [ApexAgent-1.7.2-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/agents-1.7.2/ApexAgent-1.7.2-linux.AppImage), [MIRAAgent-1.7.2-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/agents-1.7.2/MIRAAgent-1.7.2-linux.AppImage)
+- **Windows** — [Apex.Setup.2.5.5.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/Apex.Setup.2.5.5.exe), [MIRA.Setup.2.5.5.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/MIRA.Setup.2.5.5.exe), [ApexAgent.Setup.1.7.3.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/ApexAgent.Setup.1.7.3.exe), [MIRAAgent.Setup.1.7.3.exe](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/MIRAAgent.Setup.1.7.3.exe)
+- **Ubuntu (.deb)** — [Apex-2.5.5-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/Apex-2.5.5-ubuntu.deb), [MIRA-2.5.5-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/MIRA-2.5.5-ubuntu.deb), [ApexAgent-1.7.3-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/ApexAgent-1.7.3-ubuntu.deb), [MIRAAgent-1.7.3-ubuntu.deb](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/MIRAAgent-1.7.3-ubuntu.deb)
+- **Linux (AppImage)** — [Apex-2.5.5-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/Apex-2.5.5-linux.AppImage), [MIRA-2.5.5-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/MIRA-2.5.5-linux.AppImage), [ApexAgent-1.7.3-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/ApexAgent-1.7.3-linux.AppImage), [MIRAAgent-1.7.3-linux.AppImage](https://github.com/HeshamZegoo/apex-downloads/releases/download/v2.5.5/MIRAAgent-1.7.3-linux.AppImage)
 
 **Already installed?** Companions on 2.5.3 or later and Agents on 1.6.2 or later **update themselves** from inside the app (AI SETTINGS → APP UPDATES) — the files above are for a first install, or for bringing an older install up to date by hand one last time.
 
