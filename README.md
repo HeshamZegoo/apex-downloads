@@ -1,6 +1,6 @@
 # Apex · MIRA · Kalmex
 
-Three AI companions by HeshamZegoo, one family:
+Three AI companions by HeshamZego, one family:
 
 - **Apex** — humanoid companion, voice conversation, memory, gaze that follows you.
 - **MIRA** — violet-and-gold companion, voice conversation, memory, gaze that follows you.
@@ -14,5 +14,5 @@ Install over your current version; saved AI settings and keys are preserved. The
 
 NVIDIA NIM + Fish Audio are the defaults; every provider is changeable in AI SETTINGS. Primary NVIDIA model: Nemotron 3.5 Super VL 120B with automatic fallback.
 
-Copyright © 2026 Apex Project / Developed by HeshamZegoo
-- **Kalmex / Kalmex Agent desktop 1.0.1** — standalone Windows/Ubuntu installers in the v2.6.1 release.
+Copyright © 2026 Apex Project / Developed by HeshamZego
+- **Kalmex desktop 1.0.2** — one app with Normal + Agent switch, standalone Windows/Ubuntu installers in the v2.6.1 release (no separate Kalmex Agent).
