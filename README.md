@@ -13,3 +13,22 @@ Install over your current version; saved AI settings and keys are preserved. The
 Voice: real recording + speech-to-text in every app (Fish Audio ears when its key is saved, NVIDIA omni ears with an NVIDIA key alone), Fish Audio voice out. English by default; say "speak Arabic" to switch. Every provider is changeable in AI SETTINGS. Primary NVIDIA model: Nemotron 3.5 Super VL 120B with automatic fallback.
 
 Published by HeshamZego
+
+## Android APKs (new)
+
+Normal versions with every feature, Agents separate, Kalmex both in one:
+
+- `Apex-2.6.2-android.apk` — Apex normal
+- `ApexAgent-1.8.2-android.apk` — Apex Agent (separate)
+- `MIRA-2.6.2-android.apk` — MIRA normal
+- `MIRAAgent-1.8.2-android.apk` — MIRA Agent (separate)
+- `Kalmex-1.0.3-android.apk` — Kalmex Normal + Agent in one app
+
+Android 8+. Greeting "Hi + your name", hands-free Fish voice, NVIDIA pinned
+primary model + Fish row inside AI models, chats, name menu, keys encrypted
+in Android Keystore. Mobile System Check is phone-specific (battery, storage,
+RAM, network, mic/camera/permissions, NVIDIA/Fish reachability) with spoken
+English readout. Agent tools are Android-native (open apps, flashlight,
+volume, alarm, calendar, share, files, memory); PC shell/SSH/Computer Use
+stay on the computer builds. Self-signed by HeshamZego — allow install from
+your browser/files app and confirm "Install anyway" if Android asks.
