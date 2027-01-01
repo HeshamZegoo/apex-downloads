@@ -14,7 +14,7 @@ Voice: real recording + speech-to-text in every app (Fish Audio ears when its ke
 
 Published by HeshamZego
 
-## Android APKs (new)
+## Android APKs
 
 Normal versions with every feature, Agents separate, Kalmex both in one:
 
@@ -32,3 +32,11 @@ English readout. Agent tools are Android-native (open apps, flashlight,
 volume, alarm, calendar, share, files, memory); PC shell/SSH/Computer Use
 stay on the computer builds. Self-signed by HeshamZego — allow install from
 your browser/files app and confirm "Install anyway" if Android asks.
+
+**Update (2027-01-01, versionCodes Apex/MIRA 26207, Agents 18207, Kalmex
+10307 — install over the existing apps, keys/settings stay):** much faster
+voice replies (NVIDIA reasoning off for conversation, shorter spoken
+replies, quicker end-of-speech), Egyptian Arabic hearing (Fish ASR
+transcribe-2-pro with ar-EG hint, no noise/speaker tags), Arabic in ->
+Egyptian Arabic out, and one consistent 23-check mobile System Check —
+same counts on screen, in chat and spoken; optional items are neutral.
